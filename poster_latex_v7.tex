@@ -1,0 +1,202 @@
+\documentclass[20pt]{extarticle}
+
+% --- UNIVERSAL PREAMBLE BLOCK (LuaLaTeX / Fontspec / Babel) ---
+\usepackage[a0paper, landscape, left=15mm, right=15mm, top=14mm, bottom=14mm]{geometry}
+\usepackage{fontspec}
+\usepackage[french, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{french}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+% --- ADDITIONAL PACKAGES ---
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist[itemize]{label=-, leftmargin=1.1em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.06}
+
+% --- COLOR PALETTE ---
+\definecolor{ESSAINavy}{HTML}{20245F}
+\definecolor{ESSAIBlue}{HTML}{315A9B}
+\definecolor{ESSAIGold}{HTML}{C7A92A}
+\definecolor{ESSAITeal}{HTML}{397F88}
+\definecolor{ESSAIOlive}{HTML}{8A8A32}
+\definecolor{FrameBg}{HTML}{F4F7F9}
+
+% --- SECTION & FIGURE HELPERS ---
+\newcommand{\sect}[1]{%
+  \color{ESSAITeal}%
+  \vspace{2.5mm}{\large\bfseries #1}\par\vspace{1mm}\hrule\vspace{2mm}\color{black}%
+}
+\newcommand{\subsect}[1]{\vspace{2.5mm}{\normalsize\bfseries #1}\par\vspace{1.2mm}}
+
+% Figure : insère le PDF s'il existe dans figures/, sinon affiche un cadre de remplacement
+% #1 = nom du fichier, #2 = hauteur du cadre de remplacement, #3 = légende
+\usepackage{graphicx}
+\newcommand{\fig}[3]{%
+  \begin{center}
+    \IfFileExists{figures/#1}{%
+      \includegraphics[width=0.98\linewidth]{figures/#1}%
+    }{%
+      \fcolorbox{ESSAITeal}{FrameBg}{%
+        \parbox[c][#2][c]{0.96\linewidth}{%
+          \centering
+          {\large\bfseries\color{ESSAINavy} Figure : \detokenize{#1}}\\[2mm]
+          {\small\itshape\color{black!70} (Figure à ajouter dans figures/)}
+        }%
+      }%
+    }\par\vspace{1.5mm}
+    {\small\itshape #3}
+  \end{center}\vspace{1.5mm}%
+}
+
+\newcommand{\reading}[1]{\smallskip\textbf{Comment lire :} #1\par}
+
+\begin{document}
+
+% --- HEADER ---
+\noindent
+\begin{minipage}[c]{0.91\textwidth}
+\centering
+{\color{ESSAINavy}\fontsize{44}{50}\selectfont\bfseries Ce qui fait le prix d'une voiture d'occasion en Tunisie\par}
+\vspace{2.5mm}
+{\fontsize{25}{30}\selectfont Mohamed Elyes Abid \quad|\quad Analyse exploratoire de données (EDA) \quad|\quad Décembre 2026\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.08\textwidth}
+\raggedleft
+\includegraphics[height=26mm]{figures/logo_essai.jpg}
+\end{minipage}
+\vspace{3mm}\hrule height 1.2pt\vspace{5mm}
+
+% --- FOUR MAIN COLUMNS ---
+\noindent
+\begin{minipage}[t]{0.240\textwidth}
+\sect{1. Introduction}
+Le prix d'une voiture d'occasion dépend de beaucoup de choses à la fois : son âge, son kilométrage, sa puissance, sa boîte, son énergie et sa marque. Ces caractéristiques sont liées entre elles, ce qui rend le prix difficile à lire.
+\begin{itemize}
+\item \textbf{Problématique :} qu'est-ce qui détermine le prix d'une voiture d'occasion en Tunisie, et de combien chaque facteur le fait-il varier, à autres facteurs égaux ?
+\item \textbf{Questions :} (1) à quoi ressemble la distribution des prix ? (2) comment le prix évolue-t-il avec l'âge et le kilométrage ? (3) que pèsent encore la puissance, la boîte, l'énergie et la marque une fois les autres facteurs contrôlés ?
+\end{itemize}
+
+\sect{2. Données et nettoyage}
+\begin{itemize}
+\item \textbf{Source :} annonces d'occasion d'automobile.tn, collectées avec \texttt{rvest} le 5 décembre 2026.
+\item \textbf{Nettoyage :} 1\,806 $\rightarrow$ 1\,788 (retrait du leasing et des véhicules « non dédouanés », prix non comparables) $\rightarrow$ \textbf{1\,777} (prix $<5\,000$ DT, $>700\,000$ km, plus de 30 ans, doublons).
+\item \textbf{Variables :} prix (DT), âge $=2026-$année, kilométrage, puissance fiscale (CV), boîte, énergie (essence 1\,088, diesel 298, hybride 362, électrique 29), marque (24 marques de 20 annonces et plus ; les autres regroupées).
+\end{itemize}
+
+\sect{3. Résultats : un marché très étalé}
+\fig{01_distribution.pdf}{155mm}{Prix des 1\,777 annonces (ligne : médiane).}
+{\small
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Prix (DT) & Ensemble & Auto. & Manuelle\\\midrule
+Annonces & 1\,777 & 1\,151 & 626\\
+Médiane & 69\,000 & 92\,000 & 42\,000\\
+Q1 (25\,\%) & 45\,000 & 65\,000 & 33\,500\\
+Q3 (75\,\%) & 109\,500 & 139\,000 & 55\,000\\
+Moyenne & 89\,638 & 113\,348 & 46\,042\\
+Écart-type & 68\,850 & 74\,181 & 20\,148\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\reading{Échelle logarithmique (chaque graduation multiplie le prix par environ 3). La médiane décrit mieux le prix typique que la moyenne, tirée vers le haut par quelques voitures très chères.}
+
+\sect{4. Modèle de régression}
+\begin{align*}
+\ln(\text{prix}_i)={}&\beta_0+\beta_1\,\text{âge}_i+\beta_2\,\text{km}_i+\beta_3\,\text{CV}_i\\
+&+\beta_4\,\text{Auto}_i+\beta_5\,\text{Diesel}_i+\beta_6\,\text{Hybride}_i\\
+&+\beta_7\,\text{Élec}_i+\gamma_{m(i)}+\varepsilon_i
+\end{align*}
+{\small
+\begin{itemize}
+\item $\beta_0$ : niveau de base, sans signification propre.
+\item $\beta_1,\beta_2,\beta_3$ : variation du $\ln$(prix) par année d'âge, par 10\,000 km (km en dizaines de milliers) et par CV fiscal.
+\item $\beta_4$ : prime de l'automatique (référence : manuelle).
+\item $\beta_5,\beta_6,\beta_7$ : écarts diesel, hybride, électrique (référence : essence).
+\item $\gamma_{m(i)}$ : effet de la marque (référence : Volkswagen).
+\item $\varepsilon_i$ : erreur, ce que le modèle n'explique pas (état, options, accidents).
+\end{itemize}
+\textbf{Lecture en \% :} $(e^\beta-1)\times100$. Exemple : $\beta_1=-0{,}049$ donne environ $-4{,}8\,\%$ par année d'âge.
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.244\textwidth}
+\sect{5. Résultats : ce qui est lié au prix}
+\fig{06_spearman.pdf}{200mm}{Corrélations de Spearman entre le prix et les variables numériques.}
+Le prix baisse avec l'âge ($\rho=-0{,}49$) et le kilométrage ($-0{,}52$), et monte avec la puissance ($+0{,}67$) ; tous les $p<10^{-100}$. Âge et kilométrage sont liés ($\rho=0{,}76$), mais leur VIF vaut 1,6 (alerte au-dessus de 2,2) : leurs effets restent séparables. Âge et puissance sont indépendants ($\rho=0{,}01$).
+\smallskip\textbf{Symbole :} $p$ = probabilité d'observer une telle corrélation par hasard (très petite : lien fiable).
+
+\vspace{6mm}
+\sect{6. Ce qui explique le prix}
+\fig{10_importance.pdf}{195mm}{Part propre de la variation du prix expliquée par chaque facteur.}
+\reading{Part de la variation du prix (en logarithme) que seul ce facteur explique. Les six parts ne font que 26\,\% sur les 86\,\% expliqués : le reste est partagé entre facteurs qui varient ensemble (les automatiques sont plus récentes et plus puissantes).}
+{\small\textbf{Méthode :} analyse de variance de type II sur la régression de $\ln$(prix). Pour chaque facteur, on calcule la somme des carrés qu'il explique à lui seul, les cinq autres étant déjà dans le modèle, puis on la divise par la somme des carrés totale du $\ln$(prix).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.244\textwidth}
+\sect{7. Le temps fait baisser le prix}
+\fig{02_age.pdf}{205mm}{Prix selon l'âge, par type de boîte.}
+Les droites ne sont pas parallèles : à autres facteurs égaux, une manuelle perd \textbf{3,8\,\%} par an et une automatique \textbf{5,8\,\%} (interaction âge $\times$ boîte : $F=74{,}3$, $p<10^{-16}$). La prime de l'automatique fond d'environ 2\,\% par année d'âge.
+\smallskip\textbf{Symboles :} $p$ = probabilité d'observer un tel écart par hasard (très petite : effet fiable) ; $F$ = gain d'ajustement du modèle quand on ajoute l'interaction.
+
+\vspace{6mm}
+\sect{8. Un exemple : la boîte}
+La boîte illustre pourquoi il faut isoler les facteurs : une automatique coûte en moyenne $\times2{,}2$ plus cher, mais elle diffère aussi d'une manuelle par d'autres points.
+\fig{05_profil_boite.pdf}{220mm}{Âge, kilométrage et puissance selon la boîte (médiane annotée).}
+Les automatiques sont plus récentes (5 contre 8 ans), moins kilométrées (95\,000 contre 130\,000 km) et plus puissantes (8 contre 5 CV). Wilcoxon (brut, non ajusté) : écart typique \textbf{48\,000 DT} (IC 95\,\% : 45\,000 à 52\,000), $p<2{,}2\times10^{-16}$. Une fois les autres facteurs contrôlés, la prime tombe à \textbf{+24\,\%}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.244\textwidth}
+\sect{9. Isoler chaque facteur}
+\fig{04_effets.pdf}{185mm}{Effets estimés sur le prix (point : estimation, trait : IC 95\,\%).}
+{\small
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Effet sur le prix & \% & IC 95\,\%\\\midrule
+1 an de plus & $-4{,}8$ & $-5{,}1$ ; $-4{,}4$\\
+10\,000 km de plus & $-1{,}3$ & $-1{,}5$ ; $-1{,}1$\\
+1 CV de plus & $+4{,}5$ & $+4{,}2$ ; $+4{,}8$\\
+Automatique (vs manuelle) & $+23{,}9$ & $+20{,}4$ ; $+27{,}6$\\
+Diesel (vs essence) & $+35{,}3$ & $+30{,}8$ ; $+39{,}8$\\
+Hybride (vs essence) & $+28{,}0$ & $+23{,}7$ ; $+32{,}5$\\
+Électrique (vs essence) & $+45{,}7$ & $+33{,}3$ ; $+59{,}2$\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\reading{Ligne en pointillés = aucun effet. Chaque effet est donné toutes choses égales par ailleurs. Les effets par unité (en haut) et les écarts à une catégorie de référence (en bas) ne se comparent pas directement. Les 7 effets ont $p<10^{-15}$ ; $R^2$ ajusté $=0{,}86$, erreur typique du modèle $\approx23\,\%$ du prix.}
+
+\subsect{Effet de la marque (vs Volkswagen)}
+\fig{08_marques.pdf}{185mm}{Effet de la marque par rapport à Volkswagen.}
+Porsche (+28\,\%), Mercedes (+24\,\%) et Toyota (+21\,\%) dépassent Volkswagen ; Mahindra ($-46\,\%$), Suzuki et Chery ($-36\,\%$) sont en dessous. Jeep et Nissan ne se distinguent pas de Volkswagen (IC contenant 0). L'électrique ne compte que 29 annonces : IC très large.
+\end{minipage}
+
+% --- BOTTOM ROW ANCHORED TO PAGE BOTTOM ---
+\vfill
+\hrule height 1pt\vspace{2.5mm}
+\noindent
+\begin{minipage}[t]{0.488\textwidth}
+\sect{Limites}
+\begin{itemize}
+\item Prix demandés, un seul site, une seule date.
+\item État mécanique, accidents et options non observés ($\varepsilon_i$).
+\item Le +24\,\% est une moyenne : la prime de l'automatique diminue avec l'âge.
+\item Résidus vérifiés : queues épaisses pour les prix très élevés, donc intervalles approximatifs, modèle moins fiable pour le luxe (diagnostics dans le dépôt).
+\item Électrique : 29 annonces seulement.
+\item Associations, pas causalité ; le classement des facteurs dépend de l'étendue des données (âges jusqu'à 30 ans) et du recouvrement entre facteurs.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.488\textwidth}
+\sect{Conclusion et perspectives}
+Le prix d'une occasion résulte d'un cumul de facteurs, qui expliquent ensemble 86\,\% de ses variations ; la marque, la puissance et l'âge pèsent le plus. Pris isolément, ils trompent : l'automatique, $\times2{,}2$ en brut, ne vaut que +24\,\% à caractéristiques égales.
+\begin{itemize}
+\item \textbf{Perspectives :} effet non linéaire de l'âge ; état et options à partir du texte des annonces ; gouvernorat (déjà collecté) ; collectes répétées dans le temps ; validation prédictive et régression robuste pour les prix extrêmes.
+\end{itemize}
+\end{minipage}
+
+\end{document}
