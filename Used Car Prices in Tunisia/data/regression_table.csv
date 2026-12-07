@@ -1,0 +1,32 @@
+term,effet_pct,ic_bas,ic_haut,p
+age,-4.8,-5.1,-4.4,< 1e-04
+km_10k,-1.3,-1.5,-1.1,< 1e-04
+horsepower,4.5,4.2,4.8,< 1e-04
+gearboxAutomatique,23.9,20.4,27.6,< 1e-04
+fuelDiesel,35.3,30.8,39.8,< 1e-04
+fuelElectrique,45.7,33.3,59.2,< 1e-04
+fuelHybride,28,23.7,32.5,< 1e-04
+brand_groupaudi,7.1,1.1,13.6,0.02020
+brand_groupbmw,13.9,7.9,20.2,< 1e-04
+brand_groupchery,-35.7,-41.9,-28.8,< 1e-04
+brand_groupcitroen,-30.6,-36,-24.8,< 1e-04
+brand_groupfiat,-33.8,-39.4,-27.7,< 1e-04
+brand_groupford,-16.6,-23,-9.7,< 1e-04
+brand_groupgreat-wall,-19,-25.3,-12.2,< 1e-04
+brand_grouphyundai,-20.5,-25.2,-15.5,< 1e-04
+brand_groupjeep,2.5,-6.6,12.5,0.60004
+brand_groupkia,-15.8,-20.2,-11.1,< 1e-04
+brand_groupland-rover,12.9,5.3,21,0.00065
+brand_groupmahindra,-46,-51.4,-40,< 1e-04
+brand_groupmercedes-benz,23.9,18.1,30,< 1e-04
+brand_groupmg,-26.2,-32,-19.9,< 1e-04
+brand_groupnissan,-6.6,-14.5,2,0.12876
+brand_groupOther,-22.7,-26.4,-18.7,< 1e-04
+brand_grouppeugeot,-25.5,-29.7,-21,< 1e-04
+brand_groupporsche,28.2,16.4,41.3,< 1e-04
+brand_grouprenault,-23.2,-28.9,-17.1,< 1e-04
+brand_groupseat,-10.7,-17.5,-3.3,0.00555
+brand_groupskoda,-12.9,-21.9,-2.9,0.01261
+brand_groupssangyong,-23.1,-30.4,-15.1,< 1e-04
+brand_groupsuzuki,-35.7,-41.3,-29.7,< 1e-04
+brand_grouptoyota,21.2,12.5,30.7,< 1e-04
