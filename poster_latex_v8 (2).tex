@@ -1,0 +1,707 @@
+\documentclass[20pt]{extarticle}
+
+% --- UNIVERSAL PREAMBLE BLOCK (LuaLaTeX / Fontspec / Babel) ---
+\usepackage[a0paper, landscape, left=15mm, right=15mm, top=14mm, bottom=14mm]{geometry}
+\usepackage{fontspec}
+\usepackage[french, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{french}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+
+% --- ADDITIONAL PACKAGES ---
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\setlist[itemize]{label=-, leftmargin=1.1em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.06}
+
+% --- COLOR PALETTE ---
+\definecolor{ESSAINavy}{HTML}{20245F}
+\definecolor{ESSAIBlue}{HTML}{315A9B}
+\definecolor{ESSAIGold}{HTML}{C7A92A}
+\definecolor{ESSAITeal}{HTML}{397F88}
+\definecolor{ESSAIOlive}{HTML}{8A8A32}
+\definecolor{PlotBlue}{HTML}{4682B4}
+\definecolor{PlotCoral}{HTML}{F8766D}
+\definecolor{PlotTurquoise}{HTML}{00BFC4}
+\definecolor{GridGray}{HTML}{EBEBEB}
+\definecolor{AxisGray}{HTML}{4D4D4D}
+\definecolor{HeatNeg}{HTML}{B2182B}
+\definecolor{HeatPos}{HTML}{3B73A8}
+
+% --- SECTION & FIGURE HELPERS ---
+\newcommand{\sect}[1]{%
+  \color{ESSAITeal}%
+  \vspace{2.5mm}{\large\bfseries #1}\par\vspace{1mm}\hrule\vspace{2mm}\color{black}%
+}
+\newcommand{\subsect}[1]{\vspace{2.5mm}{\normalsize\bfseries #1}\par\vspace{1.2mm}}
+
+\newcommand{\fig}[3]{%
+  \begin{center}
+    #1\par\vspace{1.5mm}
+    {\small\itshape #3}
+  \end{center}\vspace{1.5mm}%
+}
+
+\newcommand{\reading}[1]{\smallskip\textbf{Comment lire :} #1\par}
+
+% ==============================================================================
+% VECTOR GRAPHICS: QR CODE, ESSAI LOGO, AND ALL 7 STATISTICAL FIGURES
+% ==============================================================================
+
+% --- HEADER LEFT: GITHUB QR CODE (26mm x 26mm) ---
+\newcommand{\renderQRCode}{%
+  \begin{tikzpicture}[x=0.896mm, y=-0.896mm]
+    \fill[white] (-1,-1) rectangle (30,30);
+    \foreach \c/\r in {
+      0/0,1/0,2/0,3/0,4/0,5/0,6/0,8/0,9/0,14/0,16/0,19/0,20/0,22/0,23/0,24/0,25/0,26/0,27/0,28/0,
+      0/1,6/1,9/1,10/1,13/1,14/1,16/1,18/1,22/1,28/1,
+      0/2,2/2,3/2,4/2,6/2,8/2,9/2,10/2,14/2,16/2,17/2,19/2,20/2,22/2,24/2,25/2,26/2,28/2,
+      0/3,2/3,3/3,4/3,6/3,8/3,10/3,11/3,13/3,14/3,15/3,16/3,20/3,22/3,24/3,25/3,26/3,28/3,
+      0/4,2/4,3/4,4/4,6/4,8/4,9/4,10/4,11/4,14/4,17/4,20/4,22/4,24/4,25/4,26/4,28/4,
+      0/5,6/5,8/5,9/5,12/5,18/5,19/5,20/5,22/5,28/5,
+      0/6,1/6,2/6,3/6,4/6,5/6,6/6,8/6,10/6,12/6,14/6,16/6,18/6,20/6,22/6,23/6,24/6,25/6,26/6,27/6,28/6,
+      8/7,10/7,16/7,18/7,19/7,
+      0/8,1/8,5/8,6/8,8/8,9/8,12/8,13/8,14/8,16/8,17/8,18/8,19/8,22/8,28/8,
+      0/9,2/9,3/9,4/9,8/9,10/9,11/9,13/9,16/9,17/9,21/9,22/9,23/9,24/9,26/9,27/9,
+      1/10,3/10,4/10,5/10,6/10,10/10,17/10,18/10,19/10,20/10,22/10,23/10,24/10,28/10,
+      0/11,3/11,5/11,10/11,11/11,13/11,15/11,17/11,18/11,19/11,20/11,24/11,26/11,27/11,
+      1/12,2/12,4/12,6/12,7/12,9/12,10/12,14/12,15/12,19/12,20/12,23/12,24/12,25/12,27/12,
+      0/13,3/13,8/13,10/13,11/13,14/13,16/13,18/13,21/13,22/13,23/13,25/13,27/13,
+      1/14,2/14,5/14,6/14,8/14,9/14,12/14,13/14,14/14,17/14,18/14,20/14,22/14,25/14,28/14,
+      0/15,2/15,4/15,5/15,7/15,8/15,9/15,10/15,19/15,21/15,24/15,25/15,27/15,28/15,
+      2/16,4/16,5/16,6/16,9/16,10/16,11/16,13/16,15/16,18/16,22/16,24/16,28/16,
+      0/17,1/17,2/17,3/17,8/17,9/17,11/17,12/17,14/17,16/17,19/17,20/17,21/17,23/17,24/17,25/17,26/17,27/17,
+      4/18,5/18,6/18,11/18,12/18,13/18,21/18,22/18,23/18,25/18,26/18,28/18,
+      2/19,4/19,5/19,7/19,9/19,10/19,13/19,15/19,17/19,18/19,20/19,22/19,23/19,24/19,26/19,
+      0/20,4/20,6/20,8/20,10/20,12/20,13/20,14/20,17/20,18/20,20/20,21/20,22/20,23/20,24/20,25/20,26/20,27/20,28/20,
+      8/21,9/21,12/21,13/21,17/21,18/21,20/21,24/21,25/21,26/21,
+      0/22,1/22,2/22,3/22,4/22,5/22,6/22,9/22,11/22,12/22,13/22,18/22,19/22,20/22,22/22,24/22,26/22,27/22,
+      0/23,6/23,8/23,10/23,11/23,16/23,19/23,20/23,24/23,26/23,
+      0/24,2/24,3/24,4/24,6/24,9/24,13/24,14/24,16/24,17/24,19/24,20/24,21/24,22/24,23/24,24/24,25/24,27/24,
+      0/25,2/25,3/25,4/25,6/25,8/25,11/25,15/25,16/25,19/25,21/25,23/25,28/25,
+      0/26,2/26,3/26,4/26,6/26,9/26,11/26,12/26,13/26,15/26,16/26,17/26,18/26,20/26,21/26,22/26,24/26,27/26,28/26,
+      0/27,6/27,8/27,10/27,12/27,14/27,17/27,23/27,25/27,26/27,27/27,
+      0/28,1/28,2/28,3/28,4/28,5/28,6/28,8/28,9/28,14/28,17/28,19/28,21/28,28/28
+    }{
+      \fill[black] (\c,\r) rectangle ++(1.03,1.03);
+    }
+  \end{tikzpicture}%
+}
+
+% --- HEADER RIGHT: ESSAI LOGO (26mm x 26mm) ---
+\newcommand{\renderESSAILogo}{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \fill[white] (0,0) rectangle (26,26);
+    % Pale cream square background
+    \fill[yellow!18!white] (0.5,0.5) rectangle (19.0,19.0);
+    % Four upward sweeping curves
+    \draw[ESSAIBlue!80, line width=1.2mm, line cap=round]
+      (0.8,10.5) .. controls (6.5,10.2) and (11.5,14.5) .. (16.5,24.8);
+    \draw[ESSAINavy, line width=1.2mm, line cap=round]
+      (1.0,7.8) .. controls (7.2,7.6) and (13.0,12.2) .. (18.6,23.5);
+    \draw[ESSAIGold!95!orange, line width=1.2mm, line cap=round]
+      (1.0,4.6) .. controls (7.8,4.6) and (13.8,9.5) .. (19.0,20.2);
+    \draw[yellow!90!orange, line width=1.2mm, line cap=round]
+      (1.0,1.2) .. controls (8.5,1.2) and (14.4,6.2) .. (19.0,16.5);
+    % Right vertical navy banner with ESSAI letters
+    \fill[ESSAINavy] (19.8,0.5) rectangle (25.5,19.0);
+    \foreach \ltr/\ypos in {E/16.8, S/13.2, S/9.7, A/6.2, I/2.7} {
+      \node[text=yellow!55!ESSAIGold, font=\bfseries\fontsize{10}{10}\selectfont] at (22.65,\ypos) {\ltr};
+    }
+  \end{tikzpicture}%
+}
+
+% --- FIGURE 1: 01_distribution.pdf (Frame: 272mm x 155mm) ---
+\newcommand{\figDistribution}{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \path[use as bounding box] (0,0) rectangle (272,155);
+    \node[anchor=west, font=\fontsize{15}{17}\selectfont] at (22,149) {Distribution des prix (ligne : médiane)};
+    % Plot area: x in [24, 266] (w=242), y in [22, 141] (h=119)
+    % Vertical gridlines
+    \foreach \gx in {28, 59, 90, 124, 158, 189, 220, 254} {
+      \draw[GridGray, line width=0.35mm] (\gx,22) -- (\gx,141);
+    }
+    % Horizontal gridlines
+    \foreach \gy in {26, 46, 66, 86, 106, 126} {
+      \draw[GridGray, line width=0.35mm] (24,\gy) -- (266,\gy);
+    }
+    % Histogram bars (30 bins matching 01_distribution_2.pdf)
+    \foreach \idx/\cnt in {
+      1/0.6, 2/0.6, 3/0, 4/4.5, 5/3.8, 6/4.5, 7/21, 8/37, 9/58, 10/60,
+      11/100, 12/100, 13/102, 14/96, 15/111, 16/117, 17/117, 18/90, 19/81, 20/59,
+      21/68, 22/63, 23/65, 24/50, 25/31, 26/16, 27/20, 28/17, 29/9, 30/9,
+      31/6.5, 32/7.5, 33/0.6, 34/0, 35/1.5
+    }{
+      \pgfmathsetmacro{\bx}{28 + (\idx - 1)*6.45}
+      \pgfmathsetmacro{\bh}{\cnt * 0.96}
+      \ifdim \bh pt > 0pt
+        \fill[PlotBlue] (\bx,26) rectangle ++(5.85,\bh);
+      \fi
+    }
+    % Median vertical dashed line at 69 000 DT
+    \draw[black, dashed, line width=0.75mm] (135.5,22) -- (135.5,141);
+    % Y-axis ticks & label
+    \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (21,26) {0};
+    \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (21,66) {50};
+    \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (21,106) {100};
+    \node[rotate=90, font=\fontsize{14}{16}\selectfont] at (6,81.5) {Nombre d'annonces};
+    % X-axis ticks & label
+    \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (28,19.5) {10 000};
+    \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (90,19.5) {30 000};
+    \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (158,19.5) {100 000};
+    \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (220,19.5) {300 000};
+    \node[font=\fontsize{14}{16}\selectfont] at (145,6) {Prix en DT (échelle log)};
+  \end{tikzpicture}%
+}
+
+% --- FIGURE 2: 06_spearman.pdf (Frame: 277mm x 200mm) ---
+\newcommand{\figSpearman}{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \path[use as bounding box] (0,0) rectangle (277,200);
+    \node[anchor=west, font=\fontsize{15}{17}\selectfont] at (32,193) {Corrélations de Spearman};
+    % 4x4 matrix: x in [32, 240] (cell w=52), y in [18, 186] (cell h=42)
+    % Row 0 (bottom): Prix
+    \fill[HeatPos!92!white]  (32,18)  rectangle ++(52,42);
+    \fill[HeatNeg!52!white]  (84,18)  rectangle ++(52,42);
+    \fill[HeatNeg!55!white]  (136,18) rectangle ++(52,42);
+    \fill[HeatPos!68!white]  (188,18) rectangle ++(52,42);
+    % Row 1: Age
+    \fill[HeatNeg!52!white]  (32,60)  rectangle ++(52,42);
+    \fill[HeatPos!92!white]  (84,60)  rectangle ++(52,42);
+    \fill[HeatPos!76!white]  (136,60) rectangle ++(52,42);
+    \fill[HeatPos!4!white]   (188,60) rectangle ++(52,42);
+    % Row 2: Km
+    \fill[HeatNeg!55!white]  (32,102) rectangle ++(52,42);
+    \fill[HeatPos!76!white]  (84,102) rectangle ++(52,42);
+    \fill[HeatPos!92!white]  (136,102) rectangle ++(52,42);
+    \fill[HeatNeg!10!white]  (188,102) rectangle ++(52,42);
+    % Row 3 (top): Puissance
+    \fill[HeatPos!68!white]  (32,144) rectangle ++(52,42);
+    \fill[HeatPos!4!white]   (84,144) rectangle ++(52,42);
+    \fill[HeatNeg!10!white]  (136,144) rectangle ++(52,42);
+    \fill[HeatPos!92!white]  (188,144) rectangle ++(52,42);
+    % White cell borders
+    \foreach \gx in {32, 84, 136, 188, 240} {
+      \draw[white, line width=0.5mm] (\gx,18) -- (\gx,186);
+    }
+    \foreach \gy in {18, 60, 102, 144, 186} {
+      \draw[white, line width=0.5mm] (32,\gy) -- (240,\gy);
+    }
+    % Cell correlation values
+    \foreach \r/\vA/\vB/\vC/\vD in {
+      0/1.00/-0.49/-0.52/0.67,
+      1/-0.49/1.00/0.76/0.01,
+      2/-0.52/0.76/1.00/-0.07,
+      3/0.67/0.01/-0.07/1.00
+    }{
+      \pgfmathsetmacro{\cy}{39 + \r*42}
+      \node[font=\fontsize{14}{16}\selectfont] at (58,\cy)  {\vA};
+      \node[font=\fontsize{14}{16}\selectfont] at (110,\cy) {\vB};
+      \node[font=\fontsize{14}{16}\selectfont] at (162,\cy) {\vC};
+      \node[font=\fontsize{14}{16}\selectfont] at (214,\cy) {\vD};
+    }
+    % Y and X labels
+    \foreach \idx/\lbl in {0/Prix, 1/Âge, 2/Km, 3/Puissance} {
+      \pgfmathsetmacro{\cy}{39 + \idx*42}
+      \pgfmathsetmacro{\cx}{58 + \idx*52}
+      \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (29,\cy) {\lbl};
+      \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (\cx,15) {\lbl};
+    }
+    % Colorbar legend on right
+    \node[anchor=west, font=\fontsize{14}{16}\selectfont] at (249,122) {$\rho$};
+    \shade[top color=HeatPos!92!white, bottom color=white] (249,102) rectangle (257,117);
+    \shade[top color=white, bottom color=HeatNeg!92!white] (249,87) rectangle (257,102);
+    \foreach \ly/\lt in {116.5/1.0, 109.5/0.5, 102.0/0.0, 94.5/-0.5, 87.5/-1.0} {
+      \node[anchor=west, text=AxisGray, font=\fontsize{11}{13}\selectfont] at (259,\ly) {\lt};
+    }
+  \end{tikzpicture}%
+}
+
+% --- FIGURE 3: 10_importance.pdf (Frame: 277mm x 195mm) ---
+\newcommand{\figImportance}{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \path[use as bounding box] (0,0) rectangle (277,195);
+    \node[anchor=west, font=\fontsize{15}{17}\selectfont] at (44,188) {Ce qui explique le prix, facteur par facteur};
+    % Plot area: x in [44, 268], y in [22, 181]
+    \foreach \gx in {44, 71, 98, 125, 152, 179, 206, 233, 260} {
+      \draw[GridGray, line width=0.35mm] (\gx,22) -- (\gx,181);
+    }
+    \foreach \gy in {36, 62, 88, 114, 140, 166} {
+      \draw[GridGray, line width=0.35mm] (44,\gy) -- (268,\gy);
+    }
+    % Horizontal bars: scale 1% = 27mm
+    \foreach \idx/\lbl/\val in {
+      0/Kilométrage/1.4,
+      1/Boîte/1.6,
+      2/Énergie/3.8,
+      3/Âge/5.4,
+      4/Puissance fiscale/6.6,
+      5/Marque/7.5
+    }{
+      \pgfmathsetmacro{\cy}{36 + \idx*26}
+      \pgfmathsetmacro{\bw}{\val * 27}
+      \fill[PlotBlue] (44,\cy-10.5) rectangle ++(\bw,21);
+      \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (41,\cy) {\lbl};
+      \node[anchor=west, font=\fontsize{13}{15}\selectfont] at (44+\bw+2,\cy) {\val\ \%};
+    }
+    % X-axis ticks & label
+    \foreach \xv/\xt in {44/0, 98/2, 152/4, 206/6, 260/8} {
+      \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (\xv,19.5) {\xt};
+    }
+    \node[font=\fontsize{14}{16}\selectfont] at (156,6) {Part propre de la variation du prix (\%)};
+  \end{tikzpicture}%
+}
+
+% --- FIGURE 4: 02_age.pdf (Frame: 277mm x 205mm) ---
+\newcommand{\figAge}{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \path[use as bounding box] (0,0) rectangle (277,205);
+    \node[anchor=west, font=\fontsize{15}{17}\selectfont] at (34,198) {Le prix baisse avec l'âge};
+    % Plot area: x in [34, 232] (0..30 yrs), y in [22, 190] (log10 price)
+    \foreach \gx in {42, 72, 102, 132, 162, 192, 222} {
+      \draw[GridGray, line width=0.35mm] (\gx,22) -- (\gx,190);
+    }
+    \foreach \gy in {26, 48, 70, 92, 114, 136, 158, 180} {
+      \draw[GridGray, line width=0.35mm] (34,\gy) -- (232,\gy);
+    }
+    % Representative scatter cloud (Coral = Automatique, Turquoise = Manuelle)
+    \foreach \ax/\ay in {
+      0/182, 0/174, 0/165, 0/156, 0/148, 0/138, 0/126, 0/115,
+      1/176, 1/168, 1/158, 1/145, 1/134, 1/122, 1/110, 1/102,
+      2/172, 2/160, 2/149, 2/138, 2/128, 2/118, 2/106, 2/96,
+      3/162, 3/150, 3/140, 3/130, 3/120, 3/112, 3/102, 3/92,
+      4/158, 4/146, 4/136, 4/126, 4/116, 4/106, 4/96, 4/88,
+      5/154, 5/142, 5/132, 5/122, 5/112, 5/102, 5/92, 5/84,
+      6/166, 6/138, 6/126, 6/114, 6/104, 6/94, 6/85, 6/78,
+      7/136, 7/124, 7/112, 7/102, 7/92, 7/82, 7/76,
+      8/152, 8/130, 8/118, 8/106, 8/96, 8/86, 8/76,
+      9/142, 9/124, 9/110, 9/98, 9/88, 9/78,
+      10/148, 10/126, 10/112, 10/98, 10/86, 10/75,
+      11/124, 11/110, 11/96, 11/84, 11/74,
+      12/134, 12/118, 12/104, 12/90, 12/78, 12/68,
+      13/122, 13/106, 13/92, 13/80, 13/70,
+      14/108, 14/94, 14/82, 14/72, 14/64,
+      15/142, 15/102, 15/88, 15/76, 15/66,
+      16/118, 16/96, 16/82, 16/70,
+      17/98, 17/84, 17/72, 17/62,
+      18/92, 18/78, 18/66,
+      19/112, 19/86, 19/72, 19/60,
+      20/82, 20/68, 20/56,
+      21/96, 21/74, 21/62,
+      24/66, 24/98, 25/86, 28/94
+    }{
+      \pgfmathsetmacro{\px}{42 + \ax * 6.0}
+      \fill[PlotCoral, opacity=0.32] (\px,\ay) circle (1.25mm);
+    }
+    \foreach \mx/\my in {
+      0/106, 0/96, 0/88,
+      1/116, 1/104, 1/94, 1/82,
+      2/102, 2/92, 2/84, 2/76,
+      3/98, 3/88, 3/78, 3/70, 3/62,
+      4/96, 4/86, 4/76, 4/68, 4/60,
+      5/94, 5/84, 5/74, 5/66, 5/58,
+      6/92, 6/82, 6/72, 6/64, 6/56,
+      7/90, 7/80, 7/70, 7/62, 7/54,
+      8/108, 8/88, 8/78, 8/68, 8/60, 8/52,
+      9/86, 9/76, 9/66, 9/58, 9/50,
+      10/84, 10/74, 10/64, 10/56, 10/48,
+      11/82, 11/72, 11/62, 11/54, 11/46,
+      12/132, 12/80, 12/70, 12/60, 12/52, 12/44,
+      13/78, 13/68, 13/58, 13/50, 13/42,
+      14/76, 14/66, 14/56, 14/48, 14/40,
+      15/74, 15/64, 15/54, 15/46, 15/38,
+      16/90, 16/72, 16/62, 16/52, 16/44,
+      17/70, 17/60, 17/50, 17/42, 17/36,
+      18/68, 18/58, 18/48, 18/40,
+      19/106, 19/66, 19/56, 19/46, 19/38,
+      20/64, 20/54, 20/44, 20/34,
+      21/70, 21/52, 21/42, 21/32,
+      22/58, 22/40, 23/48, 23/38,
+      25/62, 27/86, 27/30, 29/92, 30/88
+    }{
+      \pgfmathsetmacro{\px}{42 + \mx * 6.0}
+      \fill[PlotTurquoise, opacity=0.34] (\px,\my) circle (1.25mm);
+    }
+    % Confidence bands & regression lines
+    \fill[AxisGray, opacity=0.25] (42,135) -- (210,67) -- (210,59) -- (42,127) -- cycle;
+    \draw[PlotCoral, line width=1.15mm] (42,131) -- (210,63);
+    \fill[AxisGray, opacity=0.25] (42,96) -- (222,57) -- (222,49) -- (42,88) -- cycle;
+    \draw[PlotTurquoise, line width=1.15mm] (42,92) -- (222,53);
+    % Y-axis ticks & label
+    \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (31,26) {10 000};
+    \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (31,70) {30 000};
+    \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (31,114) {100 000};
+    \node[anchor=east, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (31,158) {300 000};
+    \node[rotate=90, font=\fontsize{14}{16}\selectfont] at (8,106) {Prix en DT (échelle log)};
+    % X-axis ticks & label
+    \foreach \xv/\xt in {42/0, 102/10, 162/20, 222/30} {
+      \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (\xv,19.5) {\xt};
+    }
+    \node[font=\fontsize{14}{16}\selectfont] at (133,6) {Âge (années)};
+    % Legend on right
+    \node[anchor=west, font=\fontsize{13}{15}\selectfont] at (238,116) {Boîte};
+    \fill[GridGray] (238,105) rectangle ++(6.5,5.5);
+    \draw[PlotCoral, line width=0.9mm] (238.5,107.75) -- (244,107.75);
+    \fill[PlotCoral] (241.25,107.75) circle (0.9mm);
+    \node[anchor=west, font=\fontsize{11}{13}\selectfont] at (246,107.75) {Automatique};
+    \fill[GridGray] (238,98.5) rectangle ++(6.5,5.5);
+    \draw[PlotTurquoise, line width=0.9mm] (238.5,101.25) -- (244,101.25);
+    \fill[PlotTurquoise] (241.25,101.25) circle (0.9mm);
+    \node[anchor=west, font=\fontsize{11}{13}\selectfont] at (246,101.25) {Manuelle};
+  \end{tikzpicture}%
+}
+
+% --- FIGURE 5: 05_profil_boite.pdf (Frame: 277mm x 220mm) ---
+\newcommand{\figProfilBoite}{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \path[use as bounding box] (0,0) rectangle (277,220);
+    \node[anchor=west, font=\fontsize{14}{16}\selectfont] at (12,213) {Profil des boîtes automatiques et manuelles (médiane annotée)};
+    % Panel 1: Age (annees), x in [16, 86], y in [22, 195] (0..30)
+    \node[font=\fontsize{12}{14}\selectfont] at (51,201) {Âge (années)};
+    \foreach \gy in {28, 54, 80, 106, 132, 158, 184} {
+      \draw[GridGray, line width=0.35mm] (16,\gy) -- (86,\gy);
+    }
+    \draw[GridGray, line width=0.35mm] (35,22) -- (35,195);
+    \draw[GridGray, line width=0.35mm] (67,22) -- (67,195);
+    % Auto Age: Q1=3 (43.6), med=5 (54), Q3=9 (74.8), max=18 (121.6)
+    \draw[black!80, line width=0.6mm] (35,28) -- (35,121.6);
+    \filldraw[fill=PlotCoral, draw=black!80, line width=0.6mm] (23,43.6) rectangle (47,74.8);
+    \draw[black!85, line width=1.1mm] (23,54) -- (47,54);
+    \node[font=\fontsize{12}{14}\selectfont] at (35,59) {5};
+    \foreach \oy in {126.8, 132, 137.2, 152.8, 158, 173.6} {\fill[black!80] (35,\oy) circle (1.0mm);}
+    % Manuelle Age: Q1=4 (48.8), med=8 (69.6), Q3=12 (90.4), max=23 (147.6)
+    \draw[black!80, line width=0.6mm] (67,28) -- (67,147.6);
+    \filldraw[fill=PlotTurquoise, draw=black!80, line width=0.6mm] (55,48.8) rectangle (79,90.4);
+    \draw[black!85, line width=1.1mm] (55,69.6) -- (79,69.6);
+    \node[font=\fontsize{12}{14}\selectfont] at (67,75) {8};
+    \foreach \oy in {158, 168.4, 178.8, 184} {\fill[black!80] (67,\oy) circle (1.0mm);}
+    \foreach \yv/\yt in {28/0, 80/10, 132/20, 184/30} {
+      \node[anchor=east, text=AxisGray, font=\fontsize{11}{13}\selectfont] at (14.5,\yv) {\yt};
+    }
+
+    % Panel 2: Kilometrage (km), x in [112, 182], y in [22, 195] (0..6e5)
+    \node[font=\fontsize{12}{14}\selectfont] at (147,201) {Kilométrage (km)};
+    \foreach \gy in {28, 52, 76, 100, 124, 148, 172} {
+      \draw[GridGray, line width=0.35mm] (112,\gy) -- (182,\gy);
+    }
+    \draw[GridGray, line width=0.35mm] (131,22) -- (131,195);
+    \draw[GridGray, line width=0.35mm] (163,22) -- (163,195);
+    % Auto Km: Q1=55k (41.2), med=95k (50.8), Q3=150k (64), max=295k (98.8)
+    \draw[black!80, line width=0.6mm] (131,28) -- (131,98.8);
+    \filldraw[fill=PlotCoral, draw=black!80, line width=0.6mm] (119,41.2) rectangle (143,64);
+    \draw[black!85, line width=1.1mm] (119,50.8) -- (143,50.8);
+    \node[font=\fontsize{11}{13}\selectfont] at (131,56) {95000};
+    \foreach \oy in {101, 104, 107, 111, 115, 121, 125, 138, 150, 156, 169} {\fill[black!80] (131,\oy) circle (1.0mm);}
+    % Manuelle Km: Q1=85k (48.4), med=130k (59.2), Q3=200k (76), max=370k (116.8)
+    \draw[black!80, line width=0.6mm] (163,28) -- (163,116.8);
+    \filldraw[fill=PlotTurquoise, draw=black!80, line width=0.6mm] (151,48.4) rectangle (175,76);
+    \draw[black!85, line width=1.1mm] (151,59.2) -- (175,59.2);
+    \node[font=\fontsize{11}{13}\selectfont] at (163,64.5) {130000};
+    \foreach \oy in {119, 122, 125, 130, 133, 136, 142, 148, 191} {\fill[black!80] (163,\oy) circle (1.0mm);}
+    \foreach \yv/\yt in {28/0e+00, 76/2e+05, 124/4e+05, 172/6e+05} {
+      \node[anchor=east, text=AxisGray, font=\fontsize{10.5}{12.5}\selectfont] at (110.5,\yv) {\yt};
+    }
+
+    % Panel 3: Puissance fiscale (CV), x in [202, 272], y in [22, 195] (5..50)
+    \node[font=\fontsize{12}{14}\selectfont] at (237,201) {Puissance fiscale (CV)};
+    \foreach \gy in {32, 50, 68, 86, 104, 122, 140, 158, 176} {
+      \draw[GridGray, line width=0.35mm] (202,\gy) -- (272,\gy);
+    }
+    \draw[GridGray, line width=0.35mm] (221,22) -- (221,195);
+    \draw[GridGray, line width=0.35mm] (253,22) -- (253,195);
+    % Auto CV: Q1=7 (39.2), med=8 (42.8), Q3=11 (53.6), max=17 (75.2)
+    \draw[black!80, line width=0.6mm] (221,28.4) -- (221,75.2);
+    \filldraw[fill=PlotCoral, draw=black!80, line width=0.6mm] (209,39.2) rectangle (233,53.6);
+    \draw[black!85, line width=1.1mm] (209,42.8) -- (233,42.8);
+    \node[font=\fontsize{12}{14}\selectfont] at (221,48) {8};
+    \foreach \oy in {78.8, 82.4, 86, 89.6, 93.2, 96.8, 100.4, 107.6, 114.8, 118.4, 125.6, 129.2, 136.4, 147.2, 161.6, 179.6} {
+      \fill[black!80] (221,\oy) circle (1.0mm);
+    }
+    % Manuelle CV: Q1=5 (32), med=5 (32), Q3=6 (35.6), max=7 (39.2)
+    \draw[black!80, line width=0.6mm] (253,28.4) -- (253,39.2);
+    \filldraw[fill=PlotTurquoise, draw=black!80, line width=0.6mm] (241,32) rectangle (265,35.6);
+    \draw[black!85, line width=1.1mm] (241,32) -- (265,32);
+    \node[font=\fontsize{12}{14}\selectfont] at (253,36.5) {5};
+    \foreach \oy in {42.8, 46.4, 50, 53.6, 57.2, 75.2} {\fill[black!80] (253,\oy) circle (1.0mm);}
+    \foreach \yv/\yt in {50/10, 86/20, 122/30, 158/40, 194/50} {
+      \node[anchor=east, text=AxisGray, font=\fontsize{11}{13}\selectfont] at (200.5,\yv) {\yt};
+    }
+
+    % Common bottom labels
+    \foreach \pxA/\pxM in {35/67, 131/163, 221/253} {
+      \node[anchor=north, text=AxisGray, font=\fontsize{10.5}{12.5}\selectfont] at (\pxA,20) {Automatique};
+      \node[anchor=north, text=AxisGray, font=\fontsize{10.5}{12.5}\selectfont] at (\pxM,20) {Manuelle};
+    }
+    \node[font=\fontsize{14}{16}\selectfont] at (147,6) {Boîte};
+  \end{tikzpicture}%
+}
+
+% --- FIGURE 6: 04_effets.pdf (Frame: 277mm x 185mm) ---
+\newcommand{\figEffets}{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \path[use as bounding box] (0,0) rectangle (277,185);
+    \node[anchor=west, font=\fontsize{15}{17}\selectfont] at (66,178) {Effets estimés sur le prix (IC à 95 \%)};
+    % X-axis mapping: 0% -> x=90, 20% -> x=147, 40% -> x=204, 60% -> x=261 (2.85mm per %)
+    % Top facet: y in [94, 171]
+    \foreach \gx in {90, 118.5, 147, 175.5, 204, 232.5, 261} {
+      \draw[GridGray, line width=0.35mm] (\gx,94) -- (\gx,171);
+      \draw[GridGray, line width=0.35mm] (\gx,22) -- (\gx,89);
+    }
+    \foreach \gy in {106, 124, 142, 160} {
+      \draw[GridGray, line width=0.35mm] (66,\gy) -- (268,\gy);
+    }
+    \foreach \gy in {34, 53, 72} {
+      \draw[GridGray, line width=0.35mm] (66,\gy) -- (268,\gy);
+    }
+    % Zero dashed vertical reference line
+    \draw[black, dashed, line width=0.7mm] (90,94) -- (90,171);
+    \draw[black, dashed, line width=0.7mm] (90,22) -- (90,89);
+
+    % Top facet estimates
+    \foreach \cy/\lbl/\est/\lo/\hi in {
+      160/Électrique (vs essence)/45.7/33.3/59.2,
+      142/Diesel (vs essence)/35.3/30.8/39.8,
+      124/Hybride (vs essence)/28.0/23.7/32.5,
+      106/Automatique (vs manuelle)/23.9/20.4/27.6
+    }{
+      \pgfmathsetmacro{\xest}{90 + \est*2.85}
+      \pgfmathsetmacro{\xlo}{90 + \lo*2.85}
+      \pgfmathsetmacro{\xhi}{90 + \hi*2.85}
+      \node[anchor=east, text=AxisGray, font=\fontsize{11.5}{13.5}\selectfont] at (64,\cy) {\lbl};
+      \draw[black, line width=0.75mm] (\xlo,\cy) -- (\xhi,\cy);
+      \fill[black] (\xest,\cy) circle (1.9mm);
+    }
+    % Bottom facet estimates
+    \foreach \cy/\lbl/\est/\lo/\hi in {
+      72/1 CV de plus/4.5/4.2/4.8,
+      53/10 000 km de plus/-1.3/-1.5/-1.1,
+      34/1 an de plus/-4.8/-5.1/-4.4
+    }{
+      \pgfmathsetmacro{\xest}{90 + \est*2.85}
+      \pgfmathsetmacro{\xlo}{90 + \lo*2.85}
+      \pgfmathsetmacro{\xhi}{90 + \hi*2.85}
+      \node[anchor=east, text=AxisGray, font=\fontsize{11.5}{13.5}\selectfont] at (64,\cy) {\lbl};
+      \draw[black, line width=0.75mm] (\xlo,\cy) -- (\xhi,\cy);
+      \fill[black] (\xest,\cy) circle (1.9mm);
+    }
+    % Right facet strip labels
+    \node[rotate=-90, font=\fontsize{11}{13}\selectfont] at (272.5,132.5) {Écart vs catégorie de référence};
+    \node[rotate=-90, font=\fontsize{11}{13}\selectfont] at (272.5,55.5) {Effet par unité};
+    % X-axis ticks & label
+    \foreach \xv/\xt in {90/0, 147/20, 204/40, 261/60} {
+      \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (\xv,19.5) {\xt};
+    }
+    \node[font=\fontsize{13.5}{15.5}\selectfont] at (167,6) {Variation du prix (\%), toutes choses égales par ailleurs};
+  \end{tikzpicture}%
+}
+
+% --- FIGURE 7: 08_marques.pdf (Frame: 277mm x 185mm) ---
+\newcommand{\figMarques}{%
+  \begin{tikzpicture}[x=1mm, y=1mm]
+    \path[use as bounding box] (0,0) rectangle (277,185);
+    \node[anchor=west, font=\fontsize{14}{16}\selectfont] at (42,179) {Effet de la marque (vs Volkswagen, IC à 95\%)};
+    % X-axis mapping: -50 -> x=56, -25 -> x=113, 0 -> x=170, 25 -> x=227 (2.28mm per %)
+    \foreach \gx in {56, 84.5, 113, 141.5, 170, 198.5, 227, 255.5} {
+      \draw[GridGray, line width=0.35mm] (\gx,20) -- (\gx,173);
+    }
+    % 24 brands from top (y=169) to bottom (y=24), step = 6.3mm
+    \foreach \idx/\lbl/\est/\lo/\hi in {
+      0/Porsche/28.2/16.4/41.2,
+      1/Mercedes-Benz/23.8/18.1/29.8,
+      2/Toyota/21.2/12.5/30.6,
+      3/Bmw/13.9/7.9/20.2,
+      4/Land-Rover/12.8/5.3/20.9,
+      5/Audi/7.1/1.1/13.5,
+      6/Jeep/2.5/-6.6/12.5,
+      7/Nissan/-6.6/-14.4/1.9,
+      8/Seat/-10.7/-17.6/-3.2,
+      9/Skoda/-12.9/-21.9/-2.9,
+      10/Kia/-15.8/-20.1/-11.2,
+      11/Ford/-16.7/-23.0/-9.8,
+      12/Great-Wall/-19.0/-25.2/-12.3,
+      13/Hyundai/-20.5/-25.1/-15.6,
+      14/Autres marques/-22.6/-26.4/-18.7,
+      15/Ssangyong/-23.1/-30.4/-15.1,
+      16/Renault/-23.2/-28.9/-17.1,
+      17/Peugeot/-25.5/-29.7/-21.0,
+      18/Mg/-26.1/-31.9/-19.9,
+      19/Citroen/-30.6/-36.0/-24.8,
+      20/Fiat/-33.9/-39.4/-27.8,
+      21/Chery/-35.7/-42.0/-28.8,
+      22/Suzuki/-35.8/-41.3/-29.7,
+      23/Mahindra/-46.0/-51.4/-40.0
+    }{
+      \pgfmathsetmacro{\cy}{169 - \idx*6.3}
+      \pgfmathsetmacro{\xest}{170 + \est*2.28}
+      \pgfmathsetmacro{\xlo}{170 + \lo*2.28}
+      \pgfmathsetmacro{\xhi}{170 + \hi*2.28}
+      \draw[GridGray, line width=0.3mm] (42,\cy) -- (270,\cy);
+      \node[anchor=east, text=AxisGray, font=\fontsize{10.5}{12}\selectfont] at (40,\cy) {\lbl};
+      \draw[black, line width=0.65mm] (\xlo,\cy) -- (\xhi,\cy);
+      \fill[black] (\xest,\cy) circle (1.65mm);
+    }
+    % Zero vertical dashed reference line
+    \draw[black, dashed, line width=0.7mm] (170,20) -- (170,173);
+    % X-axis ticks & label
+    \foreach \xv/\xt in {56/-50, 113/-25, 170/0, 227/25} {
+      \node[anchor=north, text=AxisGray, font=\fontsize{12}{14}\selectfont] at (\xv,18) {\xt};
+    }
+    \node[font=\fontsize{14}{16}\selectfont] at (156,5.5) {Variation du prix (\%)};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% --- HEADER (QR CODE FAR LEFT, TITLE CENTER, LOGO FAR RIGHT) ---
+\noindent
+\begin{minipage}[c]{0.08\textwidth}
+\raggedright
+\renderQRCode
+\end{minipage}\hfill
+\begin{minipage}[c]{0.82\textwidth}
+\centering
+{\color{ESSAINavy}\fontsize{44}{50}\selectfont\bfseries Ce qui fait le prix d'une voiture d'occasion en Tunisie\par}
+\vspace{2.5mm}
+{\fontsize{25}{30}\selectfont Mohamed Elyes Abid \quad|\quad Analyse exploratoire de données (EDA) \quad|\quad Décembre 2026\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.08\textwidth}
+\raggedleft
+\renderESSAILogo
+\end{minipage}
+\vspace{3mm}\hrule height 1.2pt\vspace{5mm}
+
+% --- FOUR MAIN COLUMNS ---
+\noindent
+\begin{minipage}[t]{0.240\textwidth}
+\sect{1. Introduction}
+Le prix d'une voiture d'occasion dépend de beaucoup de choses à la fois : son âge, son kilométrage, sa puissance, sa boîte, son énergie et sa marque. Ces caractéristiques sont liées entre elles, ce qui rend le prix difficile à lire.
+\begin{itemize}
+\item \textbf{Problématique :} qu'est-ce qui détermine le prix d'une voiture d'occasion en Tunisie, et de combien chaque facteur le fait-il varier, à autres facteurs égaux ?
+\item \textbf{Questions :} (1) à quoi ressemble la distribution des prix ? (2) comment le prix évolue-t-il avec l'âge et le kilométrage ? (3) que pèsent encore la puissance, la boîte, l'énergie et la marque une fois les autres facteurs contrôlés ?
+\end{itemize}
+
+\sect{2. Données et nettoyage}
+\begin{itemize}
+\item \textbf{Source :} annonces d'occasion d'automobile.tn, collectées avec \texttt{rvest} le 5 décembre 2026.
+\item \textbf{Nettoyage :} 1\,806 $\rightarrow$ 1\,788 (retrait du leasing et des véhicules « non dédouanés », prix non comparables) $\rightarrow$ \textbf{1\,777} (prix $<5\,000$ DT, $>700\,000$ km, plus de 30 ans, doublons).
+\item \textbf{Variables :} prix (DT), âge $=2026-$année, kilométrage, puissance fiscale (CV), boîte, énergie (essence 1\,088, diesel 298, hybride 362, électrique 29), marque (24 marques de 20 annonces et plus ; les autres regroupées).
+\end{itemize}
+
+\sect{3. Résultats : un marché très étalé}
+\fig{\figDistribution}{155mm}{Prix des 1\,777 annonces (ligne : médiane).}
+{\small
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Prix (DT) & Ensemble & Auto. & Manuelle\\\midrule
+Annonces & 1\,777 & 1\,151 & 626\\
+Médiane & 69\,000 & 92\,000 & 42\,000\\
+Q1 (25\,\%) & 45\,000 & 65\,000 & 33\,500\\
+Q3 (75\,\%) & 109\,500 & 139\,000 & 55\,000\\
+Moyenne & 89\,638 & 113\,348 & 46\,042\\
+Écart-type & 68\,850 & 74\,181 & 20\,148\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\reading{Échelle logarithmique (chaque graduation multiplie le prix par environ 3). La médiane décrit mieux le prix typique que la moyenne, tirée vers le haut par quelques voitures très chères.}
+
+\sect{4. Modèle de régression}
+\begin{align*}
+\ln(\text{prix}_i)={}&\beta_0+\beta_1\,\text{âge}_i+\beta_2\,\text{km}_i+\beta_3\,\text{CV}_i\\
+&+\beta_4\,\text{Auto}_i+\beta_5\,\text{Diesel}_i+\beta_6\,\text{Hybride}_i\\
+&+\beta_7\,\text{Élec}_i+\gamma_{m(i)}+\varepsilon_i
+\end{align*}
+{\small
+\begin{itemize}
+\item $\beta_0$ : niveau de base, sans signification propre.
+\item $\beta_1,\beta_2,\beta_3$ : variation du $\ln$(prix) par année d'âge, par 10\,000 km (km en dizaines de milliers) et par CV fiscal.
+\item $\beta_4$ : prime de l'automatique (référence : manuelle).
+\item $\beta_5,\beta_6,\beta_7$ : écarts diesel, hybride, électrique (référence : essence).
+\item $\gamma_{m(i)}$ : effet de la marque (référence : Volkswagen).
+\item $\varepsilon_i$ : erreur, ce que le modèle n'explique pas (état, options, accidents).
+\end{itemize}
+\textbf{Lecture en \% :} $(e^\beta-1)\times100$. Exemple : $\beta_1=-0{,}049$ donne environ $-4{,}8\,\%$ par année d'âge.
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.244\textwidth}
+\sect{5. Résultats : ce qui est lié au prix}
+\fig{\figSpearman}{200mm}{Corrélations de Spearman entre le prix et les variables numériques.}
+Le prix baisse avec l'âge ($\rho=-0{,}49$) et le kilométrage ($-0{,}52$), et monte avec la puissance ($+0{,}67$) ; tous les $p<10^{-100}$. Âge et kilométrage sont liés ($\rho=0{,}76$), mais leur VIF vaut 1,6 (alerte au-dessus de 2,2) : leurs effets restent séparables. Âge et puissance sont indépendants ($\rho=0{,}01$).
+\smallskip\textbf{Symbole :} $p$ = probabilité d'observer une telle corrélation par hasard (très petite : lien fiable).
+
+\vspace{6mm}
+\sect{6. Ce qui explique le prix}
+\fig{\figImportance}{195mm}{Part propre de la variation du prix expliquée par chaque facteur.}
+\reading{Part de la variation du prix (en logarithme) que seul ce facteur explique. Les six parts ne font que 26\,\% sur les 86\,\% expliqués : le reste est partagé entre facteurs qui varient ensemble (les automatiques sont plus récentes et plus puissantes).}
+{\small\textbf{Méthode :} analyse de variance de type II sur la régression de $\ln$(prix). Pour chaque facteur, on calcule la somme des carrés qu'il explique à lui seul, les cinq autres étant déjà dans le modèle, puis on la divise par la somme des carrés totale du $\ln$(prix).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.244\textwidth}
+\sect{7. Le temps fait baisser le prix}
+\fig{\figAge}{205mm}{Prix selon l'âge, par type de boîte.}
+Les droites ne sont pas parallèles : à autres facteurs égaux, une manuelle perd \textbf{3,8\,\%} par an et une automatique \textbf{5,8\,\%} (interaction âge $\times$ boîte : $F=74{,}3$, $p<10^{-16}$). La prime de l'automatique fond d'environ 2\,\% par année d'âge.
+\smallskip\textbf{Symboles :} $p$ = probabilité d'observer un tel écart par hasard (très petite : effet fiable) ; $F$ = gain d'ajustement du modèle quand on ajoute l'interaction.
+
+\vspace{6mm}
+\sect{8. Un exemple : la boîte}
+La boîte illustre pourquoi il faut isoler les facteurs : une automatique coûte en moyenne $\times2{,}2$ plus cher, mais elle diffère aussi d'une manuelle par d'autres points.
+\fig{\figProfilBoite}{220mm}{Âge, kilométrage et puissance selon la boîte (médiane annotée).}
+Les automatiques sont plus récentes (5 contre 8 ans), moins kilométrées (95\,000 contre 130\,000 km) et plus puissantes (8 contre 5 CV). Wilcoxon (brut, non ajusté) : écart typique \textbf{48\,000 DT} (IC 95\,\% : 45\,000 à 52\,000), $p<2{,}2\times10^{-16}$. Une fois les autres facteurs contrôlés, la prime tombe à \textbf{+24\,\%}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.244\textwidth}
+\sect{9. Isoler chaque facteur}
+\fig{\figEffets}{185mm}{Effets estimés sur le prix (point : estimation, trait : IC 95\,\%).}
+{\small
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Effet sur le prix & \% & IC 95\,\%\\\midrule
+1 an de plus & $-4{,}8$ & $-5{,}1$ ; $-4{,}4$\\
+10\,000 km de plus & $-1{,}3$ & $-1{,}5$ ; $-1{,}1$\\
+1 CV de plus & $+4{,}5$ & $+4{,}2$ ; $+4{,}8$\\
+Automatique (vs manuelle) & $+23{,}9$ & $+20{,}4$ ; $+27{,}6$\\
+Diesel (vs essence) & $+35{,}3$ & $+30{,}8$ ; $+39{,}8$\\
+Hybride (vs essence) & $+28{,}0$ & $+23{,}7$ ; $+32{,}5$\\
+Électrique (vs essence) & $+45{,}7$ & $+33{,}3$ ; $+59{,}2$\\
+\bottomrule
+\end{tabular}
+\end{center}}
+\reading{Ligne en pointillés = aucun effet. Chaque effet est donné toutes choses égales par ailleurs. Les effets par unité (en haut) et les écarts à une catégorie de référence (en bas) ne se comparent pas directement. Les 7 effets ont $p<10^{-15}$ ; $R^2$ ajusté $=0{,}86$, erreur typique du modèle $\approx23\,\%$ du prix.}
+
+\subsect{Effet de la marque (vs Volkswagen)}
+\fig{\figMarques}{185mm}{Effet de la marque par rapport à Volkswagen.}
+Porsche (+28\,\%), Mercedes (+24\,\%) et Toyota (+21\,\%) dépassent Volkswagen ; Mahindra ($-46\,\%$), Suzuki et Chery ($-36\,\%$) sont en dessous. Jeep et Nissan ne se distinguent pas de Volkswagen (IC contenant 0). L'électrique ne compte que 29 annonces : IC très large.
+\end{minipage}
+
+% --- BOTTOM ROW ANCHORED TO PAGE BOTTOM ---
+\vfill
+\hrule height 1pt\vspace{2.5mm}
+\noindent
+\begin{minipage}[t]{0.488\textwidth}
+\sect{Limites}
+\begin{itemize}
+\item Prix demandés, un seul site, une seule date.
+\item État mécanique, accidents et options non observés ($\varepsilon_i$).
+\item Le +24\,\% est une moyenne : la prime de l'automatique diminue avec l'âge.
+\item Résidus vérifiés : queues épaisses pour les prix très élevés, donc intervalles approximatifs, modèle moins fiable pour le luxe (diagnostics dans le dépôt).
+\item Électrique : 29 annonces seulement.
+\item Associations, pas causalité ; le classement des facteurs dépend de l'étendue des données (âges jusqu'à 30 ans) et du recouvrement entre facteurs.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.488\textwidth}
+\sect{Conclusion et perspectives}
+Le prix d'une occasion résulte d'un cumul de facteurs, qui expliquent ensemble 86\,\% de ses variations ; la marque, la puissance et l'âge pèsent le plus. Pris isolément, ils trompent : l'automatique, $\times2{,}2$ en brut, ne vaut que +24\,\% à caractéristiques égales.
+\begin{itemize}
+\item \textbf{Perspectives :} effet non linéaire de l'âge ; état et options à partir du texte des annonces ; gouvernorat (déjà collecté) ; collectes répétées dans le temps ; validation prédictive et régression robuste pour les prix extrêmes.
+\item \textbf{Usage de l'IA :} l'intelligence artificielle a été utilisée à hauteur d'environ 40\,\% dans ce projet (assistance au code R, à la structuration et à la mise en page LaTeX).
+\end{itemize}
+\end{minipage}
+
+\end{document}
